@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>A-Tech Solutions — Digital Excellence | Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+<!-- EmailJS SDK -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "jnovTN8nYC1zGiMOb",
+      });
+   })();
+</script>
+<style>
+:root {
+  --ink: #0a0a0f;
+  --ink2: #10101a;
+  --surface: #13131f;
+  --surface2: #1a1a2e;
+  --gold: #c9a84c;
+  --gold2: #e8c96a;
+  --muted: #4a4a6a;
+  --text: #e8e8f0;
+  --text2: #9898b8;
+  --radius: 16px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--ink);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── Custom Cursor ── */
+#cursor{
+  position:fixed;width:12px;height:12px;
+  background:var(--gold);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .2s,height .2s,opacity .2s;
+  mix-blend-mode:difference;
+}
+#cursor-ring{
+  position:fixed;width:40px;height:40px;
+  border:1px solid rgba(201,168,76,.4);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:width .35s cubic-bezier(.25,.46,.45,.94),
+             height .35s cubic-bezier(.25,.46,.45,.94),
+             border-color .2s;
+}
+body:has(a:hover) #cursor-ring,
+body:has(button:hover) #cursor-ring{
+  width:60px;height:60px;
+  border-color:rgba(201,168,76,.8);
+}
+
+/* ── Noise overlay ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.6;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.5rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:background .4s,backdrop-filter .4s,padding .3s;
+}
+nav.scrolled{
+  background:rgba(10,10,15,.85);
+  backdrop-filter:blur(20px);
+  padding:1rem 3rem;
+  border-bottom:1px solid rgba(201,168,76,.1);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-weight:800;font-size:1.3rem;
+  letter-spacing:-.5px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{
+  font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text2);text-decoration:none;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+.nav-links a:hover{color:var(--text);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-cta{
+  background:transparent;
+  border:1px solid rgba(201,168,76,.5);
+  color:var(--gold);
+  font-family:'Outfit',sans-serif;
+  font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;
+  padding:.6rem 1.5rem;border-radius:40px;
+  cursor:none;transition:all .25s;
+}
+.nav-cta:hover{background:var(--gold);color:var(--ink);}
+
+/* ── HERO ── */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+#hero-canvas{
+  position:absolute;inset:0;z-index:1;
+}
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;padding:2rem;
+}
+.hero-eyebrow{
+  display:inline-block;
+  font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);
+  border:1px solid rgba(201,168,76,.3);
+  padding:.4rem 1.2rem;border-radius:40px;
+  margin-bottom:2.5rem;
+  opacity:0;animation:fadeUp .8s .3s forwards;
+}
+.hero-h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,8vw,7rem);
+  font-weight:800;line-height:.95;
+  letter-spacing:-3px;
+  margin-bottom:2rem;
+  opacity:0;animation:fadeUp .9s .5s forwards;
+}
+.hero-h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--gold),var(--gold2),#fff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{
+  font-size:1.1rem;color:var(--text2);max-width:540px;
+  margin:0 auto 3rem;line-height:1.7;
+  opacity:0;animation:fadeUp .8s .7s forwards;
+}
+.hero-actions{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .8s .9s forwards;
+}
+.btn-primary{
+  background:var(--gold);color:var(--ink);
+  font-family:'Outfit',sans-serif;font-weight:600;
+  font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.9rem 2.5rem;border-radius:50px;border:none;
+  cursor:none;transition:all .3s;
+  box-shadow:0 0 40px rgba(201,168,76,.3);
+}
+.btn-primary:hover{
+  background:var(--gold2);
+  box-shadow:0 0 60px rgba(201,168,76,.5);
+  transform:translateY(-2px);
+}
+.btn-ghost{
+  background:transparent;
+  border:1px solid rgba(232,232,240,.2);
+  color:var(--text);
+  font-family:'Outfit',sans-serif;font-size:.9rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.9rem 2.5rem;border-radius:50px;
+  cursor:none;transition:all .3s;
+}
+.btn-ghost:hover{border-color:rgba(232,232,240,.5);background:rgba(232,232,240,.05);}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  animation:fadeIn 1s 1.5s both;
+}
+.hero-scroll span{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+.scroll-line{
+  width:1px;height:60px;background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:scrollPulse 2s infinite;
+}
+
+/* ── MARQUEE ── */
+.marquee-section{
+  padding:2rem 0;overflow:hidden;
+  border-top:1px solid rgba(255,255,255,.04);
+  border-bottom:1px solid rgba(255,255,255,.04);
+  background:var(--ink2);
+}
+.marquee-track{
+  display:flex;gap:4rem;
+  animation:marquee 22s linear infinite;
+  width:max-content;
+}
+.marquee-item{
+  font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:600;
+  color:var(--muted);letter-spacing:.05em;white-space:nowrap;
+  display:flex;align-items:center;gap:1rem;
+}
+.marquee-item .dot{
+  width:5px;height:5px;border-radius:50%;background:var(--gold);
+}
+
+/* ── SECTIONS ── */
+section{position:relative;z-index:1;}
+.section-inner{max-width:1200px;margin:0 auto;padding:7rem 3rem;}
+
+.section-label{
+  font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:.8rem;
+}
+.section-label::before{
+  content:'';width:30px;height:1px;background:var(--gold);
+}
+.section-h2{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2rem,4vw,3.5rem);font-weight:800;
+  line-height:1.05;letter-spacing:-1.5px;
+  margin-bottom:1.5rem;
+}
+
+/* ── SERVICES ── */
+#services{background:var(--ink);}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;
+  margin-top:4rem;
+  border:1.5px solid rgba(255,255,255,.05);border-radius:var(--radius);
+  overflow:hidden;
+  background:rgba(255,255,255,.05);
+}
+.service-card{
+  background:var(--ink2);padding:3rem 2.5rem;
+  position:relative;overflow:hidden;
+  transition:background .3s;cursor:none;
+}
+.service-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,168,76,.06),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.service-card:hover{background:#12121e;}
+.service-card:hover::before{opacity:1;}
+.service-card:hover .service-num{color:var(--gold);}
+.service-num{
+  font-family:'Syne',sans-serif;font-size:.75rem;
+  letter-spacing:.2em;color:var(--muted);
+  margin-bottom:2rem;transition:color .3s;
+}
+.service-icon-wrap{
+  width:56px;height:56px;
+  border:1px solid rgba(201,168,76,.2);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:2rem;
+  transition:border-color .3s,transform .3s;
+}
+.service-card:hover .service-icon-wrap{
+  border-color:rgba(201,168,76,.6);
+  transform:scale(1.05);
+}
+.service-card h3{
+  font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;
+  margin-bottom:1rem;letter-spacing:-.3px;
+}
+.service-card p{font-size:.9rem;color:var(--text2);line-height:1.7;}
+.service-arrow{
+  position:absolute;bottom:2.5rem;right:2.5rem;
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid rgba(201,168,76,.2);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:translate(8px,8px);
+  transition:all .3s;
+}
+.service-card:hover .service-arrow{opacity:1;transform:translate(0,0);}
+
+/* ── STATS ── */
+#stats{
+  background:var(--surface);
+  border-top:1px solid rgba(255,255,255,.04);
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+}
+.stat-item{
+  padding:4rem 2rem;text-align:center;
+  border-right:1px solid rgba(255,255,255,.05);
+  position:relative;
+}
+.stat-item:last-child{border-right:none;}
+.stat-num{
+  font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1;margin-bottom:.5rem;
+}
+.stat-label{font-size:.8rem;color:var(--text2);letter-spacing:.1em;text-transform:uppercase;}
+
+/* ── PROCESS ── */
+#process{background:var(--ink);}
+.process-list{margin-top:4rem;display:flex;flex-direction:column;gap:0;}
+.process-item{
+  display:grid;grid-template-columns:80px 1fr;gap:2rem;
+  padding:2.5rem 0;border-bottom:1px solid rgba(255,255,255,.05);
+  align-items:start;
+  transition:all .3s;cursor:default;
+}
+.process-item:first-child{border-top:1px solid rgba(255,255,255,.05);}
+.process-item:hover .process-step-num{color:var(--gold);}
+.process-step-num{
+  font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;
+  color:rgba(255,255,255,.08);line-height:1;
+  transition:color .4s;
+}
+.process-step-content h3{
+  font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;
+  margin-bottom:.8rem;letter-spacing:-.3px;
+}
+.process-step-content p{font-size:.9rem;color:var(--text2);line-height:1.7;max-width:600px;}
+
+/* ── CTA STRIP ── */
+#cta-strip{
+  background:linear-gradient(135deg,var(--surface2),var(--surface));
+  border-top:1px solid rgba(201,168,76,.1);
+  border-bottom:1px solid rgba(201,168,76,.1);
+}
+.cta-inner{
+  max-width:1200px;margin:0 auto;padding:6rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;gap:3rem;
+  flex-wrap:wrap;
+}
+.cta-text h2{
+  font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.8rem);
+  font-weight:800;letter-spacing:-1px;margin-bottom:.75rem;
+}
+.cta-text p{font-size:1rem;color:var(--text2);}
+
+/* ── FOOTER ── */
+footer{background:var(--ink2);border-top:1px solid rgba(255,255,255,.05);}
+.footer-inner{
+  max-width:1200px;margin:0 auto;padding:4rem 3rem 2.5rem;
+}
+.footer-top{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;
+  margin-bottom:4rem;
+}
+.footer-brand .logo{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:1rem;display:block;
+}
+.footer-brand p{font-size:.85rem;color:var(--text2);line-height:1.7;max-width:260px;}
+.footer-col h4{
+  font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.5rem;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.75rem;}
+.footer-col a{
+  font-size:.85rem;color:var(--text2);text-decoration:none;
+  transition:color .2s;
+}
+.footer-col a:hover{color:var(--text);}
+.footer-bottom{
+  padding-top:2rem;
+  border-top:1px solid rgba(255,255,255,.05);
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-bottom p{font-size:.8rem;color:var(--muted);}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes scrollPulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);}}
+@keyframes rotateSlow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.25,.46,.45,.94),transform .8s cubic-bezier(.25,.46,.45,.94);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+
+/* ── QUOTE MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.8);backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;padding:2rem;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{
+  background:var(--surface);
+  border:1px solid rgba(201,168,76,.15);border-radius:24px;
+  padding:3rem;max-width:560px;width:100%;
+  transform:translateY(30px) scale(.97);
+  transition:transform .4s cubic-bezier(.25,.46,.45,.94);
+  position:relative;max-height:90vh;overflow-y:auto;
+}
+.modal-overlay.open .modal{transform:translateY(0) scale(1);}
+.modal-close{
+  position:absolute;top:1.5rem;right:1.5rem;
+  background:rgba(255,255,255,.05);border:none;border-radius:50%;
+  width:36px;height:36px;cursor:none;color:var(--text2);font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.modal-close:hover{background:rgba(255,255,255,.1);color:var(--text);}
+.modal h3{
+  font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;
+  letter-spacing:-.5px;margin-bottom:.5rem;
+}
+.modal p.sub{font-size:.9rem;color:var(--text2);margin-bottom:2rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.form-field{display:flex;flex-direction:column;gap:.4rem;}
+.form-field.full{grid-column:1/-1;}
+.form-field label{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);}
+.form-field input,
+.form-field textarea,
+.form-field select{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:10px;
+  padding:.75rem 1rem;
+  color:var(--text);font-family:'Outfit',sans-serif;font-size:.9rem;
+  transition:border-color .2s;outline:none;
+}
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus{border-color:rgba(201,168,76,.5);}
+.form-field select option{background:var(--surface);}
+.form-field textarea{resize:vertical;min-height:80px;}
+.service-chips{display:flex;flex-wrap:wrap;gap:.5rem;}
+.chip{
+  padding:.4rem 1rem;border-radius:30px;font-size:.8rem;
+  border:1px solid rgba(255,255,255,.12);color:var(--text2);
+  cursor:none;transition:all .2s;
+}
+.chip.active{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.08);}
+.modal-submit{
+  width:100%;margin-top:1.5rem;padding:.9rem;
+  background:var(--gold);color:var(--ink);
+  font-family:'Outfit',sans-serif;font-weight:700;
+  font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;
+  border:none;border-radius:12px;cursor:none;
+  transition:all .25s;
+}
+.modal-submit:hover{background:var(--gold2);box-shadow:0 8px 30px rgba(201,168,76,.3);}
+.modal-success{display:none;text-align:center;padding:2rem 0;}
+.modal-success .checkmark{
+  width:64px;height:64px;border-radius:50%;
+  background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.5rem;font-size:1.5rem;
+}
+.modal-success h4{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:.5rem;}
+.modal-success p{font-size:.9rem;color:var(--text2);}
+.modal-loader {
+  display: none;
+  margin: 1rem auto;
+  width: 32px;
+  height: 32px;
+  border: 2px solid rgba(201,168,76,0.2);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .services-grid{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .stat-item:nth-child(2){border-right:none;}
+  .stat-item:nth-child(3){border-top:1px solid rgba(255,255,255,.05);}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  nav{padding:1.25rem 1.5rem;}
+  .section-inner{padding:5rem 1.5rem;}
+  .cta-inner{flex-direction:column;text-align:center;}
+}
+@media(max-width:600px){
+  .nav-links{display:none;}
+  .hero-h1{letter-spacing:-2px;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .stat-item:nth-child(2){border-right:none;}
+  .stat-item:nth-child(4){border-right:none;}
+  .footer-top{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .process-item{grid-template-columns:50px 1fr;}
+  .process-step-num{font-size:2rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">A-Tech Solutions</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#stats">About</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal()">Get a Quote</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Premium Digital Agency · Est. 2023</div>
+    <h1 class="hero-h1">We Build<br><em>Digital</em><br>Futures.</h1>
+    <p class="hero-sub">Mobile apps, graphic design, and web experiences engineered for the world's most ambitious brands.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openModal()">Start a Project</button>
+      <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Our Work ↓</button>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item"><span class="dot"></span>Mobile Development</div>
+    <div class="marquee-item"><span class="dot"></span>Brand Identity</div>
+    <div class="marquee-item"><span class="dot"></span>Website Development</div>
+    <div class="marquee-item"><span class="dot"></span>UI / UX Design</div>
+    <div class="marquee-item"><span class="dot"></span>App Architecture</div>
+    <div class="marquee-item"><span class="dot"></span>Motion Design</div>
+    <div class="marquee-item"><span class="dot"></span>Mobile Development</div>
+    <div class="marquee-item"><span class="dot"></span>Brand Identity</div>
+    <div class="marquee-item"><span class="dot"></span>Website Development</div>
+    <div class="marquee-item"><span class="dot"></span>UI / UX Design</div>
+    <div class="marquee-item"><span class="dot"></span>App Architecture</div>
+    <div class="marquee-item"><span class="dot"></span>Motion Design</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-h2">Three disciplines,<br>one vision.</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">01</div>
+        <div class="service-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5">
+            <rect x="7" y="2" width="10" height="20" rx="2.5"/>
+            <circle cx="12" cy="18.5" r=".8" fill="var(--gold)"/>
+          </svg>
+        </div>
+        <h3>Mobile Development</h3>
+        <p>iOS and Android applications built for performance and scale — from concept architecture to App Store launch. Native code, seamless UX.</p>
+        <div class="service-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="var(--gold)" stroke-width="1.5">
+            <path d="M2 12L12 2M12 2H5M12 2v7"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">02</div>
+        <div class="service-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5">
+            <circle cx="12" cy="12" r="2.5"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+            <path d="M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/>
+          </svg>
+        </div>
+        <h3>Graphic Design</h3>
+        <p>Brand identities, visual systems, and digital assets that communicate with authority. Design that earns attention and commands respect.</p>
+        <div class="service-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="var(--gold)" stroke-width="1.5">
+            <path d="M2 12L12 2M12 2H5M12 2v7"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-num">03</div>
+        <div class="service-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M2 9h20"/>
+            <circle cx="5.5" cy="6.5" r=".8" fill="var(--gold)"/>
+            <circle cx="8.5" cy="6.5" r=".8" fill="var(--gold)"/>
+          </svg>
+        </div>
+        <h3>Website Development</h3>
+        <p>High-performance websites and web platforms — from marketing sites to complex web apps. Built fast, designed to convert, optimised to rank.</p>
+        <div class="service-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="var(--gold)" stroke-width="1.5">
+            <path d="M2 12L12 2M12 2H5M12 2v7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num" data-target="20">0</div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-num" data-target="17">0</div>
+      <div class="stat-label">Client Satisfaction %</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-num" data-target="2">0</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-num" data-target="10">0</div>
+      <div class="stat-label">Active Clients</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">How We Work</div>
+      <h2 class="section-h2">A process built<br>for results.</h2>
+    </div>
+    <div class="process-list">
+      <div class="process-item reveal">
+        <div class="process-step-num">01</div>
+        <div class="process-step-content">
+          <h3>Discovery & Strategy</h3>
+          <p>We immerse ourselves in your business, audience, and goals. Every project begins with deep listening and strategic thinking before a single pixel is placed.</p>
+        </div>
+      </div>
+      <div class="process-item reveal reveal-delay-1">
+        <div class="process-step-num">02</div>
+        <div class="process-step-content">
+          <h3>Design & Prototyping</h3>
+          <p>High-fidelity designs, motion concepts, and interactive prototypes. You see and feel the product before development begins, reducing risk and refining vision.</p>
+        </div>
+      </div>
+      <div class="process-item reveal reveal-delay-2">
+        <div class="process-step-num">03</div>
+        <div class="process-step-content">
+          <h3>Development & Engineering</h3>
+          <p>Clean, maintainable code. Rigorous QA. Performance-first engineering that scales. We build to last, not just to launch.</p>
+        </div>
+      </div>
+      <div class="process-item reveal reveal-delay-3">
+        <div class="process-step-num">04</div>
+        <div class="process-step-content">
+          <h3>Launch & Growth</h3>
+          <p>Deployment, monitoring, and continuous optimisation. We stay invested in your success long after go-live, iterating and improving based on real data.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section id="cta-strip">
+  <div class="cta-inner">
+    <div class="cta-text reveal">
+      <h2>Ready to build something<br>extraordinary?</h2>
+      <p>Let's talk about your vision. No commitments, just clarity.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <button class="btn-primary" onclick="openModal()">Get a Free Quote →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">A-Tech Solutions</span>
+        <p>Premium digital solutions for forward-thinking businesses. Mobile, design, and web — all under one roof.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Mobile Development</a></li>
+          <li><a href="#services">Graphic Design</a></li>
+          <li><a href="#services">Website Development</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Our Work</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:anelengoyana@gmail.com">anelengoyana@gmail.com</a></li>
+          <li><a href="#">+27 71 928 2220</a></li>
+          <li><a href="#">Durban, South Africa</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 A-Tech Solutions. All rights reserved.</p>
+      <p>Crafted with precision.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- QUOTE MODAL with EmailJS integration -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-form-content">
+      <h3>Start a Project</h3>
+      <p class="sub">Tell us about your vision. We'll respond within 24 hours.</p>
+      <div class="service-chips" style="margin-bottom:1.5rem;">
+        <div class="chip active" data-service="Mobile Dev" onclick="toggleChip(this)">Mobile Dev</div>
+        <div class="chip" data-service="Graphic Design" onclick="toggleChip(this)">Graphic Design</div>
+        <div class="chip" data-service="Website Dev" onclick="toggleChip(this)">Website Dev</div>
+        <div class="chip" data-service="Full Package" onclick="toggleChip(this)">Full Package</div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>First Name</label>
+          <input type="text" id="m-fname" placeholder="John">
+        </div>
+        <div class="form-field">
+          <label>Last Name</label>
+          <input type="text" id="m-lname" placeholder="Smith">
+        </div>
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" id="m-email" placeholder="john@company.com">
+        </div>
+        <div class="form-field">
+          <label>Phone</label>
+          <input type="tel" id="m-phone" placeholder="+27 00 000 0000">
+        </div>
+        <div class="form-field">
+          <label>Company</label>
+          <input type="text" id="m-company" placeholder="Your company">
+        </div>
+        <div class="form-field">
+          <label>Budget</label>
+          <select id="m-budget">
+            <option value="">Select range</option>
+            <option>Under R10,000</option>
+            <option>R10,000 – R50,000</option>
+            <option>R50,000 – R150,000</option>
+            <option>R150,000+</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label>Project Brief</label>
+          <textarea id="m-message" placeholder="Tell us about your project, goals, and timeline…"></textarea>
+        </div>
+      </div>
+      <div id="modal-error" style="display:none;font-size:.8rem;color:#e07070;margin-top:.5rem;"></div>
+      <div class="modal-loader" id="modal-loader"></div>
+      <button class="modal-submit" id="modal-submit-btn" onclick="submitModal()">Submit Request</button>
+    </div>
+    <div class="modal-success" id="modal-success">
+      <div class="checkmark">✓</div>
+      <h4>Request Received</h4>
+      <p>Thank you! Our team will review your project and reach out within 1–2 business days with a tailored proposal.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── Cursor & Nav, Canvas, Reveal, Counters same as original but enhanced EmailJS ── */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+(function animRing(){
+  rx += (mx-rx)*.12; ry += (my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
+
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W,H,particles,mouse={x:0,y:0};
+  function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', ()=>{ resize(); init(); });
+  function Particle(){ this.reset = function(){ this.x = Math.random()*W; this.y = Math.random()*H; this.r = Math.random()*1.5+.3; this.vx = (Math.random()-.5)*.4; this.vy = (Math.random()-.5)*.4; this.alpha = Math.random()*.6+.1; this.gold = Math.random() > .75; }; this.reset(); }
+  function init(){ const count = Math.min(Math.floor(W*H/10000), 180); particles = Array.from({length:count}, ()=> new Particle()); }
+  init(); document.addEventListener('mousemove', e =>{ mouse.x=e.clientX; mouse.y=e.clientY; });
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle = 'rgba(201,168,76,0.04)'; ctx.lineWidth = 1;
+    const gSize = 80;
+    for(let x=0;x<W;x+=gSize){ ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke(); }
+    for(let y=0;y<H;y+=gSize){ ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke(); }
+    particles.forEach(p => {
+      const dx = mouse.x - p.x, dy = mouse.y - p.y;
+      const dist = Math.sqrt(dx*dx+dy*dy);
+      if(dist < 140){ p.x -= dx*.012; p.y -= dy*.012; }
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = p.gold ? `rgba(201,168,76,${p.alpha})` : `rgba(232,232,240,${p.alpha*.5})`;
+      ctx.fill();
+    });
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const a=particles[i], b=particles[j];
+        const dx=a.x-b.x, dy=a.y-b.y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<110){ ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.strokeStyle=`rgba(201,168,76,${.25*(1-d/110)})`; ctx.lineWidth=.5; ctx.stroke(); }
+      }
+    }
+    const t = Date.now()*.001;
+    [[W*.5,H*.5,180],[W*.2,H*.3,90],[W*.8,H*.7,60]].forEach(([cx,cy,r],i) => { ctx.beginPath(); ctx.arc(cx + Math.sin(t+i)*20, cy + Math.cos(t*.7+i)*15, r, 0, Math.PI*2); ctx.strokeStyle = `rgba(201,168,76,${.06 - i*.015})`; ctx.lineWidth = 1; ctx.stroke(); });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }); }, {threshold:.12});
+reveals.forEach(el => observer.observe(el));
+
+const statNums = document.querySelectorAll('.stat-num[data-target]');
+const counterObs = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting){ const el = e.target; const target = +el.dataset.target; let current = 0; const step = target / 60; const timer = setInterval(() => { current = Math.min(current+step, target); el.textContent = (current < target ? Math.floor(current) : target) + (el.dataset.target==='98'?'%':'+'); if(current >= target) clearInterval(timer); }, 25); counterObs.unobserve(el); } }); }, {threshold:.5});
+statNums.forEach(el => counterObs.observe(el));
+window.addEventListener('scroll', () => { const hero = document.querySelector('.hero-content'); if(hero) hero.style.transform = `translateY(${window.scrollY*.18}px)`; });
+
+function openModal(){ document.getElementById('modal-overlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(){ document.getElementById('modal-overlay').classList.remove('open'); document.body.style.overflow=''; document.getElementById('modal-form-content').style.display='block'; document.getElementById('modal-success').style.display='none'; document.getElementById('modal-error').style.display='none'; const loader = document.getElementById('modal-loader'); if(loader) loader.style.display='none'; document.getElementById('modal-submit-btn').disabled = false; }
+function handleOverlayClick(e){ if(e.target === document.getElementById('modal-overlay')) closeModal(); }
+function toggleChip(el){ const chips = document.querySelectorAll('.chip'); chips.forEach(chip => chip.classList.remove('active')); el.classList.add('active'); }
+
+async function submitModal(){
+  const fname = document.getElementById('m-fname').value.trim();
+  const lname = document.getElementById('m-lname').value.trim();
+  const email = document.getElementById('m-email').value.trim();
+  const phone = document.getElementById('m-phone').value.trim();
+  const company = document.getElementById('m-company').value.trim();
+  const budget = document.getElementById('m-budget').value;
+  const message = document.getElementById('m-message').value.trim();
+  const activeChip = document.querySelector('.chip.active');
+  const selectedService = activeChip ? activeChip.getAttribute('data-service') || activeChip.innerText : 'Not specified';
+  const errDiv = document.getElementById('modal-error');
+  if(!fname){ errDiv.style.display='block'; errDiv.textContent='Please enter your first name.'; return; }
+  if(!email || !email.includes('@')){ errDiv.style.display='block'; errDiv.textContent='Please enter a valid email address.'; return; }
+  errDiv.style.display='none';
+  
+  const submitBtn = document.getElementById('modal-submit-btn');
+  const loader = document.getElementById('modal-loader');
+  submitBtn.disabled = true;
+  loader.style.display = 'block';
+  
+  const templateParams = {
+    from_name: `${fname} ${lname}`,
+    from_email: email,
+    phone: phone,
+    company: company || 'Not provided',
+    service: selectedService,
+    budget: budget || 'Not specified',
+    message: message || 'No additional details',
+    to_email: 'anelengoyana@gmail.com'
+  };
+  
+  try {
+    await emailjs.send('service_kyrf8eg', 'template_94vnem9', templateParams);
+    document.getElementById('modal-form-content').style.display = 'none';
+    document.getElementById('modal-success').style.display = 'block';
+  } catch (error) {
+    errDiv.style.display='block'; errDiv.textContent='There was an error sending your request. Please try again later.';
+    console.error('EmailJS error:', error);
+  } finally {
+    loader.style.display = 'none';
+    submitBtn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
